@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRYPTO-84 // Retro Terminal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="crt-overlay"></div>
+<div class="scanlines"></div>
+
+<div class="container">
+    <!-- Header Terminal -->
+    <header class="terminal-header">
+        <div class="terminal-bar">
+            <span class="terminal-title">█ CRYPTO-84 TERMINAL v1.984 █</span>
+            <span class="terminal-controls">
+                    <span class="control-btn">_</span>
+                    <span class="control-btn">□</span>
+                    <span class="control-btn">×</span>
+                </span>
+        </div>
+        <div class="terminal-info">
+            <span id="current-time"></span>
+            <span class="separator">|</span>
+            <span id="system-status">SYSTEM READY</span>
+        </div>
+    </header>
+
+    <!-- Main Terminal Interface -->
+    <main class="terminal-main">
+        <!-- Command Input -->
+        <section class="command-section">
+            <div class="boot-sequence">
+                <p>> INITIALIZING CRYPTO-84 PROTOCOL...</p>
+                <p>> LOADING BLOCKCHAIN INTERFACE...</p>
+                <p>> CONNECTION ESTABLISHED</p>
+                <p class="blink-cursor">> READY FOR INPUT_</p>
+            </div>
+            <div class="command-input-wrapper">
+                <span class="prompt">> </span>
+                <input type="text" id="command-input" class="command-input" placeholder="Type 'help' for commands"
+                       autocomplete="off">
+            </div>
+        </section>
+
+        <!-- Dashboard Grid -->
+        <section class="dashboard-grid">
+            <!-- Portfolio Card -->
+            <div class="retro-card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-icon">💼</span>
+                        <span>PORTFOLIO</span>
+                    </div>
+                    <div class="card-controls">
+                        <div class="card-control-dot"></div>
+                        <div class="card-control-dot"></div>
+                        <div class="card-control-dot"></div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="stat-line">
+                        <span class="stat-label">💰 TOTAL VALUE:</span>
+                        <span class="stat-value" id="total-value">$0.00</span>
+                    </div>
+                    <div class="stat-line">
+                        <span class="stat-label">📈 24H CHANGE:</span>
+                        <span class="stat-value change-positive" id="change-24h">+0.00%</span>
+                    </div>
+                    <div class="stat-line">
+                        <span class="stat-label">🎯 ASSETS:</span>
+                        <span class="stat-value" id="asset-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Prices Card -->
+            <div class="retro-card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-icon">📊</span>
+                        <span>MARKET FEED</span>
+                    </div>
+                    <div class="card-controls">
+                        <div class="card-control-dot"></div>
+                        <div class="card-control-dot"></div>
+                        <div class="card-control-dot"></div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div id="market-feed" class="market-feed">
+                        <div class="loading-dots">LOADING<span class="dots"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History Card -->
+            <div class="retro-card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-icon">📜</span>
+                        <span>TRANSACTIONS</span>
+                    </div>
+                    <div class="card-controls">
+                        <div class="card-control-dot"></div>
+                        <div class="card-control-dot"></div>
+                        <div class="card-control-dot"></div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div id="transaction-list" class="transaction-list">
+                        <div class="empty-state">NO TRANSACTIONS</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wallet Info Card -->
+            <div class="retro-card">
+                <div class="card-header">
+                    <div class="card-header-left">
+                        <span class="card-icon">🔐</span>
+                        <span>WALLET</span>
+                    </div>
+                    <div class="card-controls">
+                        <div class="card-control-dot"></div>
+                        <div class="card-control-dot"></div>
+                        <div class="card-control-dot"></div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="stat-line">
+                        <span class="stat-label">📍 ADDRESS:</span>
+                        <span class="stat-value mono" id="wallet-address">0x...</span>
+                    </div>
+                    <div class="stat-line">
+                        <span class="stat-label">🌐 NETWORK:</span>
+                        <span class="stat-value" id="network">MAINNET</span>
+                    </div>
+                    <div class="button-group">
+                        <button class="retro-button" id="connect-wallet">🔗 CONNECT</button>
+                        <button class="retro-button" id="generate-address">✨ GENERATE</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ASCII Art Section -->
+        <section class="ascii-art">
+                <pre id="ascii-display">
+    ██████╗██████╗ ██╗   ██╗██████╗ ████████╗ ██████╗       █████╗ ██╗  ██╗
+   ██╔════╝██╔══██╗╚██╗ ██╔╝██╔══██╗╚══██╔══╝██╔═══██╗     ██╔══██╗██║  ██║
+   ██║     ██████╔╝ ╚████╔╝ ██████╔╝   ██║   ██║   ██║     ╚█████╔╝███████║
+   ██║     ██╔══██╗  ╚██╔╝  ██╔═══╝    ██║   ██║   ██║     ██╔══██╗╚════██║
+   ╚██████╗██║  ██║   ██║   ██║        ██║   ╚██████╔╝     ╚█████╔╝     ██║
+    ╚═════╝╚═╝  ╚═╝   ╚═╝   ╚═╝        ╚═╝    ╚═════╝       ╚════╝      ╚═╝
+                </pre>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="terminal-footer">
+        <div class="footer-content">
+            <span>© 1984-2024 CRYPTO-84</span>
+            <span class="separator">|</span>
+            <span>RETRO-FUTURISM PROTOCOL</span>
+            <span class="separator">|</span>
+            <span id="connection-status" class="status-indicator">● ONLINE</span>
+        </div>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
